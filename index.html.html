@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayantan Roy — MIS Specialist & Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#05080f;--surface:#0b1220;--surface2:#101929;--border:#1a2d4a;
+  --cyan:#00c8ff;--cyan2:#0099cc;--amber:#f59e0b;--amber2:#d97706;
+  --green:#10b981;--red:#ef4444;
+  --text:#e2e8f0;--muted:#7a93b0;--dim:#4a627a;
+  --grad: linear-gradient(135deg,#00c8ff 0%,#0066aa 100%);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(5,8,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,200,255,.07)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--cyan);letter-spacing:.5px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{background:var(--cyan);color:#05080f;padding:9px 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.5px;transition:all .2s}
+.nav-cta:hover{background:#33d4ff;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,200,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
+.hero-glow{position:absolute;top:20%;left:60%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,200,255,.06) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:20%;left:20%;width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,.04) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.2);border-radius:50px;padding:7px 16px;margin-bottom:28px;font-size:12px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,7vw,88px);line-height:1.0;letter-spacing:-2px;margin-bottom:12px}
+.hero-name span{background:linear-gradient(135deg,#00c8ff 0%,#ffffff 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(16px,2.5vw,22px);color:var(--muted);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero-title .highlight{color:var(--amber)}
+.hero-desc{font-size:17px;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:40px}
+.hero-desc strong{color:var(--text);font-weight:500}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:72px}
+.btn-primary{background:var(--cyan);color:#05080f;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.5px;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#33d4ff;transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,200,255,.25)}
+.btn-secondary{border:1.5px solid var(--border);color:var(--text);padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.3px;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:760px}
+.stat-box{background:var(--surface);padding:24px 20px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:var(--cyan);line-height:1;margin-bottom:6px}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-weight:600}
+.stat-sub{font-size:10px;color:var(--dim);margin-top:2px}
+
+/* SECTION STYLES */
+section{padding:100px 5%}
+.section-tag{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:12px;font-family:'JetBrains Mono',monospace}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+.section-title em{color:var(--cyan);font-style:normal}
+.section-sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.8}
+.divider{width:48px;height:3px;background:var(--grad);border-radius:2px;margin:20px 0}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:15.5px;line-height:1.9}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tag{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.3px}
+.tag.active{border-color:rgba(0,200,255,.3);color:var(--cyan);background:rgba(0,200,255,.06)}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:20px}
+.edu-card .edu-school{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px}
+.edu-card .edu-degree{font-size:13px;color:var(--muted);margin-bottom:8px}
+.edu-card .edu-meta{display:flex;gap:16px}
+.edu-badge{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:4px;padding:3px 10px;font-size:11px;color:var(--amber);font-weight:600}
+
+/* SKILLS */
+.skills-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px}
+.skill-row{margin-bottom:20px}
+.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.skill-name{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.3px}
+.skill-pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan)}
+.skill-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.skill-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cyan) 0%,#0099cc 100%);width:0%;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.skill-fill.amber{background:linear-gradient(90deg,var(--amber) 0%,var(--amber2) 100%)}
+.skill-fill.green{background:linear-gradient(90deg,var(--green) 0%,#059669 100%)}
+
+/* PROJECTS */
+.projects-section{background:var(--surface)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px}
+.project-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:32px;position:relative;overflow:hidden;transition:all .3s;cursor:default}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.project-card:hover{border-color:rgba(0,200,255,.3);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.project-card:hover::before{transform:scaleX(1)}
+.project-card.amber::before{background:linear-gradient(135deg,var(--amber) 0%,var(--amber2) 100%)}
+.project-card.green::before{background:linear-gradient(135deg,var(--green) 0%,#059669 100%)}
+.project-card.purple::before{background:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%)}
+.project-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:2px;margin-bottom:16px}
+.project-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-.3px;line-height:1.3}
+.project-org{font-size:12px;color:var(--muted);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.project-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.project-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.metric{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+.metric-val{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--cyan);line-height:1}
+.metric-val.amber{color:var(--amber)}
+.metric-val.green{color:var(--green)}
+.metric-lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px;margin-top:3px;font-weight:600}
+.project-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tool-pill{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.project-finding{border-left:2px solid var(--cyan);padding-left:14px;font-size:13px;color:var(--muted);font-style:italic;line-height:1.7}
+.project-finding strong{color:var(--cyan);font-style:normal}
+.project-card.amber .project-finding{border-left-color:var(--amber)}
+.project-card.amber .project-finding strong{color:var(--amber)}
+.project-card.green .project-finding{border-left-color:var(--green)}
+.project-card.green .project-finding strong{color:var(--green)}
+.project-card.purple .project-finding{border-left-color:#8b5cf6}
+.project-card.purple .project-finding strong{color:#8b5cf6}
+
+/* EXPERIENCE */
+.exp-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-top:60px}
+.exp-left .company{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--cyan);margin-bottom:4px}
+.exp-left .role{font-size:14px;color:var(--text);font-weight:500;margin-bottom:16px}
+.exp-left .period{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:20px}
+.exp-left .location{font-size:12px;color:var(--dim)}
+.exp-right h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.exp-list{list-style:none}
+.exp-list li{font-size:14px;color:var(--muted);line-height:1.7;padding:8px 0;border-bottom:1px solid var(--border);padding-left:20px;position:relative}
+.exp-list li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-size:12px;top:9px}
+.exp-list li:last-child{border-bottom:none}
+.exp-list li strong{color:var(--text);font-weight:500}
+
+/* WHAT I OFFER */
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.offer-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;transition:all .3s}
+.offer-card:hover{border-color:rgba(0,200,255,.25);transform:translateY(-3px)}
+.offer-icon{width:44px;height:44px;border-radius:10px;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.2);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.offer-icon.amber{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.2)}
+.offer-icon.green{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.2)}
+.offer-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px}
+.offer-desc{font-size:13.5px;color:var(--muted);line-height:1.7}
+.offer-items{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.offer-item{font-size:12px;color:var(--dim);padding-left:14px;position:relative}
+.offer-item::before{content:'·';position:absolute;left:4px;color:var(--cyan)}
+
+/* CONTACT */
+.contact-section{text-align:center;padding:100px 5%}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:60px 5%;max-width:760px;margin:60px auto 0;position:relative;overflow:hidden}
+.contact-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,rgba(0,200,255,.05) 0%,transparent 100%);pointer-events:none}
+.contact-tagline{font-family:'Syne',sans-serif;font-size:clamp(24px,3.5vw,36px);font-weight:800;color:var(--text);margin-bottom:16px;letter-spacing:-.5px}
+.contact-sub{font-size:15px;color:var(--muted);margin-bottom:40px;line-height:1.8}
+.contact-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.contact-item{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 20px;text-decoration:none;color:var(--muted);font-size:14px;transition:all .2s}
+.contact-item:hover{border-color:rgba(0,200,255,.3);color:var(--cyan)}
+.contact-item span{font-family:'JetBrains Mono',monospace;font-size:13px}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:50px;padding:8px 20px;font-size:12px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 5%;display:flex;justify-content:space-between;align-items:center}
+.footer-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--muted);font-size:14px}
+.footer-note{font-size:12px;color:var(--dim);font-family:'JetBrains Mono',monospace}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-delay-1{transition-delay:.1s}
+.fade-up-delay-2{transition-delay:.2s}
+.fade-up-delay-3{transition-delay:.3s}
+.fade-up-delay-4{transition-delay:.4s}
+
+@media(max-width:900px){
+  .about-grid,.exp-card{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .offer-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .project-metrics{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:500px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .project-metrics{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SR_</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:roys02409@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Available for Freelance — May 2026
+  </div>
+
+  <h1 class="hero-name">
+    <span>Sayantan</span><br>Roy.
+  </h1>
+
+  <div class="hero-title">
+    MIS Specialist &nbsp;·&nbsp; <span class="highlight">Data Analyst</span> &nbsp;·&nbsp; EV Operations
+  </div>
+
+  <p class="hero-desc">
+    I turn raw operational data into decisions that actually matter.
+    <strong>Excel, SQL, Power BI, Python</strong> — I've built reports, databases, and dashboards
+    from scratch, from 40,000-record datasets to daily live operations trackers.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">View My Work ↓</a>
+    <a href="mailto:roys02409@gmail.com" class="btn-secondary">Let's Talk →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-num" data-count="40252">0</div>
+      <div class="stat-label">Records Analysed</div>
+      <div class="stat-sub">UC Alerts dataset</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-count="8">0</div>
+      <div class="stat-label">Daily Reports Built</div>
+      <div class="stat-sub">8 sheets each</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-count="20">0</div>
+      <div class="stat-label">SQL Queries</div>
+      <div class="stat-sub">Production-ready</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-count="13">0</div>
+      <div class="stat-label">Months of Data</div>
+      <div class="stat-sub">Jan 2025 – Jan 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">// 01 — About Me</div>
+  <h2 class="section-title">Data that tells a <em>real story</em></h2>
+  <div class="divider"></div>
+
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>Hi — I'm <strong>Sayantan Roy</strong>, a data professional based in <strong>Gurugram, NCR</strong>, specialising in MIS reporting, operations analytics, and turning messy data into clean, decision-ready insights.</p>
+      <p>I currently work as a <strong>Graduate Analyst – Operations</strong> at Quest Battery Smart, where I manage daily MIS reporting for 500+ battery swap transactions across 10+ zones. I've built everything from the daily Excel workbooks to full SQL databases and Power BI pipelines.</p>
+      <p>From May 2026, I'm <strong>available as a freelance MIS Specialist</strong>. Whether you need a one-time data report, an automated reporting system, or a full Power BI dashboard — I build things that are clean, understandable, and actually used.</p>
+      <div class="about-tags">
+        <span class="tag active">Advanced Excel</span>
+        <span class="tag active">MySQL / SQL</span>
+        <span class="tag active">Power BI</span>
+        <span class="tag active">Python</span>
+        <span class="tag active">Google Sheets</span>
+        <span class="tag active">MIS Reporting</span>
+        <span class="tag">Looker Studio</span>
+        <span class="tag">Data Analysis</span>
+        <span class="tag">Operations Analytics</span>
+        <span class="tag">EV / Battery Sector</span>
+      </div>
+    </div>
+
+    <div class="fade-up fade-up-delay-1">
+      <div class="skills-panel">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:24px">Skill Proficiency</div>
+
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Advanced Excel & openpyxl</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">MIS Reporting & Automation</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Google Sheets</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill amber" data-pct="88"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Data Analysis & Insights</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">MySQL / SQL</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Python (Data & Reports)</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar"><div class="skill-fill green" data-pct="78"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Power BI & DAX</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar"><div class="skill-fill amber" data-pct="72"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Looker Studio</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill green" data-pct="65"></div></div>
+        </div>
+      </div>
+
+      <div class="edu-card" style="margin-top:20px">
+        <div class="edu-school">BIT Mesra — Ranchi</div>
+        <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+        <div class="edu-meta">
+          <span class="edu-badge">CGPA 7.0</span>
+          <span class="edu-badge" style="background:rgba(0,200,255,.08);border-color:rgba(0,200,255,.2);color:var(--cyan)">2022 – 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div style="padding:0 0">
+    <div class="section-tag">// 02 — Featured Projects</div>
+    <h2 class="section-title">Work that <em>ships</em></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Every project below used real operational data. Numbers are accurate. Insights are mine.</p>
+
+    <div class="projects-grid" style="margin-top:60px">
+
+      <!-- PROJECT 1 -->
+      <div class="project-card fade-up">
+        <div class="project-num">PROJECT 01 · BATTERY SMART</div>
+        <h3 class="project-title">UC Master Tracker<br>Analysis Report</h3>
+        <div class="project-org">Quest Battery Smart · EV Operations</div>
+        <p class="project-desc">Analysed 13 months of Unauthorized Charging (UC) alert data — 40,252 records, Jan 2025 to Jan 2026 — and produced a full 8-sheet Excel report, MySQL database with star schema, SQLite .db file, and a complete Power BI data package.</p>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">40,252</div><div class="metric-lbl">Total Records</div></div>
+          <div class="metric"><div class="metric-val">13</div><div class="metric-lbl">Months Covered</div></div>
+          <div class="metric"><div class="metric-val amber">66.6%</div><div class="metric-lbl">Root Cause ID'd</div></div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-pill">Python</span>
+          <span class="tool-pill">openpyxl</span>
+          <span class="tool-pill">MySQL</span>
+          <span class="tool-pill">SQLite</span>
+          <span class="tool-pill">Power BI</span>
+          <span class="tool-pill">Advanced Excel</span>
+        </div>
+        <div class="project-finding">
+          <strong>Key finding:</strong> 66.6% of all UC alerts = Driver Charging — the same root cause, unchanged for 13 months. LKR01 + JPR01 alone generated 23% of ALL alerts for the full year.
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card amber fade-up fade-up-delay-1">
+        <div class="project-num">PROJECT 02 · BATTERY SMART</div>
+        <h3 class="project-title">Daily Operations<br>Report System</h3>
+        <div class="project-org">Quest Battery Smart · March 2026</div>
+        <p class="project-desc">Built an 8-consecutive-day automated reporting system tracking 500+ daily battery swap transactions across 10+ zones. Each report: 8 sheets covering LR/HR/MR risk analysis, key learnings, and improvement actions — generated from raw CSV data using Python.</p>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val amber">8</div><div class="metric-lbl">Days Consecutive</div></div>
+          <div class="metric"><div class="metric-val amber">8</div><div class="metric-lbl">Sheets / Report</div></div>
+          <div class="metric"><div class="metric-val amber">500+</div><div class="metric-lbl">Daily Transactions</div></div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-pill">Python</span>
+          <span class="tool-pill">openpyxl</span>
+          <span class="tool-pill">Advanced Excel</span>
+          <span class="tool-pill">CSV Parsing</span>
+          <span class="tool-pill">Data Viz</span>
+        </div>
+        <div class="project-finding">
+          <strong>Built for real decisions:</strong> Identified JPR01 + NWD03 as 8-day structural risk zones. Every report included Key Learnings and How to Improve in plain, honest language.
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card green fade-up fade-up-delay-2">
+        <div class="project-num">PROJECT 03 · SQL ARCHITECTURE</div>
+        <h3 class="project-title">SQL Database<br>Design & Queries</h3>
+        <div class="project-org">Battery Smart UC Dataset · MySQL + SQLite</div>
+        <p class="project-desc">Designed a full star-schema relational database from a flat CSV — 1 fact table, 4 dimension tables, 1 pre-aggregated summary table. Wrote 20 production-ready analysis queries covering volume trends, zone risk, agent performance, and anomaly detection.</p>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val green">6</div><div class="metric-lbl">Tables Built</div></div>
+          <div class="metric"><div class="metric-val green">20</div><div class="metric-lbl">SQL Queries</div></div>
+          <div class="metric"><div class="metric-val green">8</div><div class="metric-lbl">Indexes Added</div></div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-pill">MySQL</span>
+          <span class="tool-pill">SQLite</span>
+          <span class="tool-pill">Star Schema</span>
+          <span class="tool-pill">Foreign Keys</span>
+          <span class="tool-pill">Python</span>
+        </div>
+        <div class="project-finding">
+          <strong>Portfolio-grade architecture:</strong> CREATE TABLE statements, 8 performance indexes, FK constraints, and 20 queries from simple KPI checks to complex month-over-month CTEs.
+        </div>
+      </div>
+
+      <!-- PROJECT 4 -->
+      <div class="project-card purple fade-up fade-up-delay-3">
+        <div class="project-num">PROJECT 04 · POWER BI</div>
+        <h3 class="project-title">Power BI Dashboard<br>Data Package</h3>
+        <div class="project-org">Battery Smart UC Dataset · Jan 2025 – Jan 2026</div>
+        <p class="project-desc">Engineered a complete Power BI-ready data package: 6 clean CSVs with proper star-schema relationships, 25+ DAX measures covering core KPIs, time intelligence, and zone metrics, plus a 5-page dashboard blueprint with visual recommendations and colour guidelines.</p>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val" style="color:#8b5cf6">6</div><div class="metric-lbl">Clean CSVs</div></div>
+          <div class="metric"><div class="metric-val" style="color:#8b5cf6">25+</div><div class="metric-lbl">DAX Measures</div></div>
+          <div class="metric"><div class="metric-val" style="color:#8b5cf6">5</div><div class="metric-lbl">Dashboard Pages</div></div>
+        </div>
+        <div class="project-tools">
+          <span class="tool-pill">Power BI</span>
+          <span class="tool-pill">DAX</span>
+          <span class="tool-pill">Star Schema</span>
+          <span class="tool-pill">Time Intelligence</span>
+          <span class="tool-pill">Python</span>
+        </div>
+        <div class="project-finding">
+          <strong>Client-ready package:</strong> MoM Change%, Critical Rate%, Zone Share%, Evening Peak% — all measures built, tested, and documented so any analyst can import and go.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BONUS PROJECT ROW -->
+    <div style="margin-top:24px;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center" class="fade-up">
+      <div>
+        <div class="project-num">BONUS PROJECT · GOOGLE SHEETS</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px">UCT Observation Tracker</h3>
+        <div class="project-org">Quest Battery Smart · Live Operations Tool</div>
+        <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-top:12px">Built a live quality-assurance tracker in Google Sheets for a 4-agent team. Dropdown validation, conditional formatting, auto-updating month formula, frozen/protected headers — designed to be used daily with zero training.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
+        <div class="metric" style="flex:1;min-width:100px"><div class="metric-val" style="color:var(--amber)">4</div><div class="metric-lbl">Agents Served</div></div>
+        <div class="metric" style="flex:1;min-width:100px"><div class="metric-val" style="color:var(--cyan)">Live</div><div class="metric-lbl">Status</div></div>
+        <div class="metric" style="flex:1;min-width:100px"><div class="metric-val" style="color:var(--green)">0</div><div class="metric-lbl">Training Needed</div></div>
+        <div style="width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <span class="tool-pill">Google Sheets</span>
+          <span class="tool-pill">Data Validation</span>
+          <span class="tool-pill">Conditional Fmt</span>
+          <span class="tool-pill">ArrayFormula</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">// 03 — What I Offer</div>
+  <h2 class="section-title">Services for <em>freelance clients</em></h2>
+  <div class="divider"></div>
+  <p class="section-sub">Clear scope, fair pricing, delivered on time. Here's what I can build for you.</p>
+
+  <div class="offer-grid">
+    <div class="offer-card fade-up">
+      <div class="offer-icon">📊</div>
+      <h4 class="offer-title">MIS Reports & Dashboards</h4>
+      <p class="offer-desc">Daily, weekly, or monthly reports from your raw data. Excel workbooks with clean formatting, key learnings, and trend analysis.</p>
+      <div class="offer-items">
+        <div class="offer-item">Multi-sheet Excel MIS workbooks</div>
+        <div class="offer-item">Automated reporting via Python</div>
+        <div class="offer-item">KPI dashboards with charts</div>
+        <div class="offer-item">Key Learnings + Action sections</div>
+      </div>
+    </div>
+    <div class="offer-card fade-up fade-up-delay-1">
+      <div class="offer-icon amber">🗄️</div>
+      <h4 class="offer-title">SQL Database Setup</h4>
+      <p class="offer-desc">Turn your flat CSV files into a proper relational database — schema design, analysis queries, and documentation included.</p>
+      <div class="offer-items">
+        <div class="offer-item">MySQL / SQLite schema design</div>
+        <div class="offer-item">Star-schema architecture</div>
+        <div class="offer-item">20+ analysis queries</div>
+        <div class="offer-item">Performance indexes + FK constraints</div>
+      </div>
+    </div>
+    <div class="offer-card fade-up fade-up-delay-2">
+      <div class="offer-icon green">⚡</div>
+      <h4 class="offer-title">Power BI Data Packages</h4>
+      <p class="offer-desc">Clean, structured data ready for Power BI — with DAX measures, relationship setup, and a page-by-page visual blueprint.</p>
+      <div class="offer-items">
+        <div class="offer-item">Star-schema CSVs for import</div>
+        <div class="offer-item">25+ pre-built DAX measures</div>
+        <div class="offer-item">Time intelligence measures</div>
+        <div class="offer-item">Dashboard design blueprint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section style="background:var(--surface);padding:100px 5%">
+  <div class="section-tag">// 04 — Experience</div>
+  <h2 class="section-title">Where I <em>actually did this</em></h2>
+  <div class="divider"></div>
+
+  <div class="exp-card fade-up">
+    <div class="exp-left">
+      <div class="company">Quest Battery Smart</div>
+      <div class="role">Graduate Analyst – Operations</div>
+      <div class="period">JAN 2025 – PRESENT</div>
+      <div class="location">📍 Gurugram, Haryana</div>
+      <div style="margin-top:24px">
+        <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-family:'JetBrains Mono',monospace">Sector</div>
+        <span class="tag active" style="font-size:11px">EV Battery Swap</span>
+      </div>
+    </div>
+    <div class="exp-right">
+      <h4>What I built & delivered</h4>
+      <ul class="exp-list">
+        <li>Managed <strong>daily MIS reporting</strong> for 500+ battery swap transactions across 10+ zones — 8-sheet Excel workbooks, built from scratch using Python + openpyxl</li>
+        <li>Analysed <strong>40,252 UC alert records</strong> across 13 months — produced a full portfolio-grade report, SQL database, and Power BI data package from a single CSV dataset</li>
+        <li>Identified <strong>structural zone failures</strong> (JPR01 + NWD03 — 8-day persistent risk) through daily trend tracking and root cause analysis written in plain, decision-ready language</li>
+        <li>Built a <strong>Google Sheets UCT Observation Tracker</strong> used live by a 4-agent team — dropdown validation, conditional formatting, auto-updating formulas, zero training required</li>
+        <li>Completed <strong>Google Cloud Skills Boost — Looker LookML Lab</strong>, building incremental PDTs in a real Looker project environment</li>
+        <li>Designed <strong>MySQL star schema</strong> with 6 tables, 20 analysis queries, and 8 performance indexes — deployable in MySQL Workbench with one script</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-card fade-up" style="margin-top:20px">
+    <div class="exp-left">
+      <div class="company">GTL Academy</div>
+      <div class="role">HR & Operations Intern</div>
+      <div class="period">2024</div>
+      <div class="location">📍 Kolkata, West Bengal</div>
+    </div>
+    <div class="exp-right">
+      <h4>Experience gained</h4>
+      <ul class="exp-list">
+        <li>HR operations exposure — recruitment coordination, data entry, and internal reporting</li>
+        <li>First hands-on work with <strong>Excel for operations data</strong> — built the foundation for the MIS work that followed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-tag" style="margin-bottom:12px">// 05 — Get In Touch</div>
+  <h2 class="section-title" style="text-align:center">Ready to work<br>together?</h2>
+
+  <div class="contact-card fade-up">
+    <div class="avail-badge" style="margin:0 auto 32px">
+      <span class="avail-dot"></span>
+      Available for Freelance from May 2026
+    </div>
+    <h3 class="contact-tagline">Let's build something<br>your data deserves</h3>
+    <p class="contact-sub">Whether it's a one-off report, an automated MIS system, a SQL database, or a Power BI dashboard — I'll build it clean, explain what it means, and deliver on time.</p>
+    <div class="contact-row">
+      <a href="mailto:roys02409@gmail.com" class="contact-item">
+        <span>📧</span>
+        <span>roys02409@gmail.com</span>
+      </a>
+      <a href="#" class="contact-item">
+        <span>📍</span>
+        <span>Gurugram, NCR · Remote OK</span>
+      </a>
+      <a href="#" class="contact-item">
+        <span>💼</span>
+        <span>LinkedIn → Sayantan Roy</span>
+      </a>
+    </div>
+    <a href="mailto:roys02409@gmail.com" class="btn-primary" style="margin:0 auto;display:inline-flex">
+      Send Me a Message →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Sayantan Roy — MIS Specialist</div>
+  <div class="footer-note">roys02409@gmail.com · Gurugram, NCR · Available May 2026</div>
+</footer>
+
+<script>
+// Counter animation
+function animateCounter(el){
+  const target=parseInt(el.dataset.count);
+  const duration=2000;
+  const start=performance.now();
+  function update(now){
+    const elapsed=now-start;
+    const progress=Math.min(elapsed/duration,1);
+    const ease=1-Math.pow(1-progress,4);
+    el.textContent=Math.round(ease*target).toLocaleString();
+    if(progress<1)requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// Skill bar animation
+function animateSkills(){
+  document.querySelectorAll('.skill-fill').forEach(el=>{
+    const pct=el.dataset.pct;
+    setTimeout(()=>{el.style.width=pct+'%'},200);
+  });
+}
+
+// Intersection observer
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('stat-box')){
+        const counter=e.target.querySelector('[data-count]');
+        if(counter&&!counter.dataset.animated){
+          counter.dataset.animated='1';
+          animateCounter(counter);
+        }
+      }
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.fade-up,.stat-box').forEach(el=>io.observe(el));
+
+// Trigger skills when about section visible
+const aboutObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){animateSkills();aboutObs.disconnect();}
+  });
+},{threshold:0.3});
+const aboutSection=document.getElementById('about');
+if(aboutSection)aboutObs.observe(aboutSection);
+</script>
+</body>
+</html>
